@@ -9,3 +9,8 @@ rpkg/*
 
 *~
 
+bin/*
+completions/*
+envs/*
+manifests/*
+.cache/*
