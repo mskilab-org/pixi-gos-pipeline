@@ -1,0 +1,7 @@
+. ./pixi.bash
+
+pixi install
+
+pixi run setup-scripts
+pixi run setup-pipeline
+pixi run setup-vep
