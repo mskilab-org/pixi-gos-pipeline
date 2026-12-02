@@ -6,8 +6,11 @@ version = "0.1.0"
 
 [tasks]
 # 1. This task clones or updates the scripts into a local folder named 'external-scripts'
-setup-scripts = "if [ ! -d 'git/gos_process_helpers' ]; then mkdir -p gos_process_helpers ; cd gos_process_helpers ; git clone --recurse-submodules https://github.com/mskilab-org/gos_process_helpers.git ; else cd gos_process_helpers && git pull ; fi"
-
+setup-scripts = { cmd = """
+[ -d "git/gos_process_helpers" ] \
+  && git -C git/gos_process_helpers pull --recurse-submodules \
+  || git clone --recurse-submodules https://github.com/mskilab-org/gos_process_helpers.git git/gos_process_helpers
+""" }
 
 [dependencies]
 git = ">=2,<3"
