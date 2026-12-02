@@ -1,7 +1,11 @@
+#!/usr/bin/env bash
+set -e -o pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 . ./pixi.bash
+cd -- "$PIXI_HOME"
 
-pixi install
+pixi install --locked --all
 
-pixi run setup-scripts
-pixi run setup-pipeline
-pixi run setup-vep
+pixi run --locked -e default setup-scripts
+pixi run --locked -e default setup-pipeline
+pixi run --locked -e vep setup-vep

@@ -7,22 +7,37 @@ machine and runs them in this repository's directory.
 
 ## Quickstart install
 
-Set PIXI_HOME to a directory where this repo (the pixi recipe) can be
-cloned to. The preferred set up is that the recipe builds the
-environment and packaging are built within the same directory as this
-repo (.gitignore is set to ignore the environment
-files/directories). If not set, PIXI_HOME will default to cloning this
-repo to `${HOME}/.local/pixi-gos-pipeline`.
-
-
+On native x86-64 Linux (or inside an amd64 Linux machine), start the
+interactive installer directly:
 
 ```bash
-export PIXI_HOME=/my/favorite/path/pixi-gos-pipeline
-cd $( dirname ${PIXI_HOME} )
-git clone https://github.com/mskilab-org/pixi-gos-pipeline.git
+bash <(curl -fsSL https://raw.githubusercontent.com/mskilab-org/pixi-gos-pipeline/main/install.bash)
 ```
 
+This executes the installer from `main` and downloads its bootstrap dependency
+into a temporary directory, which is removed on exit. Only run it if you trust
+this repository. Process substitution keeps terminal input available for the
+wizard; do not pipe the installer into Bash.
 
+Alternatively, run the installer from a local clone:
+
+```bash
+git clone https://github.com/mskilab-org/pixi-gos-pipeline.git
+cd pixi-gos-pipeline
+bash ./install.bash
+```
+
+The wizard asks where to put `PIXI_HOME`, showing the default
+`${HOME}/.local/pixi-gos-pipeline`. Choose the current clone's absolute path
+to use it directly, or a new path to clone the recipe there. Paths with spaces
+are supported. It then sources `. ./pixi.bash` and offers full environment
+setup (both environments and the source-managed tools). Downloads can be large.
+If you defer setup, run `bash ./pixi.bash.setup` from the chosen directory.
+
+After successful full setup, the wizard optionally appends an `export PIXI_HOME`
+and a command to source `pixi.bash` to `~/.bashrc`. The same snippet is not added
+twice. The installer runs in its own shell; it prints the commands to activate
+Pixi in your current shell. The macOS OrbStack workflow is below.
 
 
 ## Why a Linux machine, not Docker?

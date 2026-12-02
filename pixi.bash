@@ -25,13 +25,13 @@ git()  {
     fi
 }
 
-if ! [ -n "${PIXI_HOME}" ] || ! [ -x "${PIXI_HOME}" ] ; then
+if [ -z "${PIXI_HOME:-}" ]; then
 	PIXI_HOME=~/.local/pixi-gos-pipeline
 fi
+export PIXI_HOME
 
 if ! [ -d "${PIXI_HOME}" ]; then
-	export _dirname_pixi_home=$( dirname ${PIXI_HOME} )
-	( mkdir -p ${_dirname_pixi_home} && cd ${_dirname_pixi_home} && git clone --recurse-submodules https://github.com/mskilab-org/pixi-gos-pipeline.git )
+	git clone --recurse-submodules https://github.com/mskilab-org/pixi-gos-pipeline.git "$PIXI_HOME" || return 1
 fi
 
 
@@ -47,15 +47,15 @@ pixi() {
     export PIXI_CACHE_DIR=${XDG_CACHE_HOME}/rattler/cache
     local entrypoint="$PIXI_HOME/bin/pixi"
 
-    if [ ! -f $entrypoint ]
+    if [ ! -f "$entrypoint" ]
     then
         echo "First-time pixi setup..."
-        (curl -fsSL https://pixi.sh/install.sh | PIXI_NO_PATH_UPDATE=true sh) > /dev/null
+        (set -o pipefail; curl -fsSL https://pixi.sh/install.sh | PIXI_NO_PATH_UPDATE=true sh) > /dev/null || return 1
     fi
 
     # ensure that workspace envs are stored in the pixi cache
-    command $entrypoint config set detached-environments true
-    command $entrypoint "$@"
+    command "$entrypoint" config set detached-environments true || return 1
+    command "$entrypoint" "$@"
 }
 
 if ! [[ "$PATH" =~ "$PIXI_HOME/bin" ]]; then
