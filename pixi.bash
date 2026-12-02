@@ -30,7 +30,8 @@ if ! [ -n "${PIXI_HOME}" ] || ! [ -x "${PIXI_HOME}" ] ; then
 fi
 
 if ! [ -d "${PIXI_HOME}" ]; then
-	( cd $( dirname ${PIXI_HOME} ) && git clone --recurse-submodules https://github.com/mskilab-org/pixi-gos-pipeline.git )
+	export _dirname_pixi_home=$( dirname ${PIXI_HOME} )
+	( mkdir -p ${_dirname_pixi_home} && cd ${_dirname_pixi_home} && git clone --recurse-submodules https://github.com/mskilab-org/pixi-gos-pipeline.git )
 fi
 
 
