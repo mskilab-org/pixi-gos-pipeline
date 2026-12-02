@@ -1,9 +1,29 @@
-# GOS pipeline: Linux Pixi environment on macOS
+## GOS pipeline: Linux Pixi environment on macOS
 
 This project targets `linux-64`. On Apple Silicon Macs, use OrbStack's
 `amd64` Linux machine to run the Linux-only dependencies through x86-64
 translation. The `pixi-linux` script forwards arguments to Pixi inside that
 machine and runs them in this repository's directory.
+
+## Quickstart install
+
+Set PIXI_HOME to a directory where this repo (the pixi recipe) can be
+cloned to. The preferred set up is that the recipe builds the
+environment and packaging are built within the same directory as this
+repo (.gitignore is set to ignore the environment
+files/directories). If not set, PIXI_HOME will default to cloning this
+repo to `${HOME}/.local/pixi-gos-pipeline`.
+
+
+
+```bash
+export PIXI_HOME=/my/favorite/path/pixi-gos-pipeline
+cd $( dirname ${PIXI_HOME} )
+git clone https://github.com/mskilab-org/pixi-gos-pipeline.git
+```
+
+
+
 
 ## Why a Linux machine, not Docker?
 
