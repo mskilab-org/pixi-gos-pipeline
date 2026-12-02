@@ -5,7 +5,7 @@ set -a
 
 git()  {
     local _cmd_local_JsFDXcXr candidate _prepended_path resolved
-    for candidate in /usr/bin/git /bin/git; do
+    for candidate in $( echo $( type -P git || echo _NOT_A_FILE_mzARlLGj ) ) /usr/bin/git /bin/git; do
 		resolved=$(command -v -- "$candidate" 2>/dev/null)
 		if [ -n "$resolved" ] && [ -f "$resolved" ] && [ -x "$resolved" ]; then
 			_cmd_local_JsFDXcXr=${resolved}
@@ -14,7 +14,7 @@ git()  {
     done
 	if { module avail git | grep "git" ; } > /dev/null 2>&1 && ! [ -n "$_cmd_local_JsFDXcXr" ]; then
 		module load git
-		_cmd_local_JsFDXcXr=$( command -v -- "git" 2>/dev/null )
+		_cmd_local_JsFDXcXr=$( echo $( type -P git || echo _NOT_A_FILE_mzARlLGj ) )
 	fi
     if [ -n "$_cmd_local_JsFDXcXr" ]; then
 		_prepended_path=$( dirname "$_cmd_local_JsFDXcXr" )
