@@ -35,16 +35,16 @@ if ! [ -d "${PIXI_HOME}" ]; then
 fi
 
 
-export XDG_CACHE_HOME=${PIXI_HOME}/.cache
-export PIXI_CACHE_DIR=${XDG_CACHE_HOME}/rattler/cache
+# export XDG_CACHE_HOME=${PIXI_HOME}/.cache
+export PIXI_CACHE_DIR=${PIXI_HOME}/rattler/cache
 
 set -a
 
 # Self-deploying pixi entrypoint
 pixi() {
     
-    export XDG_CACHE_HOME=${PIXI_HOME}/.cache
-    export PIXI_CACHE_DIR=${XDG_CACHE_HOME}/rattler/cache
+    # export XDG_CACHE_HOME=${PIXI_HOME}/.cache
+    export PIXI_CACHE_DIR=${PIXI_HOME}/rattler/cache
     local entrypoint="$PIXI_HOME/bin/pixi"
 
     if [ ! -f "$entrypoint" ]
